@@ -1,0 +1,15 @@
+services:
+  jellyfin:
+    image: nyanmisaka/jellyfin:latest
+    container_name: jellyfin
+    network_mode: host
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media:ro
+      - /volume1/music:/music:ro
+    devices:
+      - /dev/dri:/dev/dri
+    environment:
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
